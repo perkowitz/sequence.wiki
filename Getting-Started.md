@@ -11,10 +11,14 @@ For these instructions, I'll assume basic familiarity with Unix and the ability 
 
 Clone the git repo into your src directory (or wherever you like), and then build the project. You can build the code directly on the Pi, or build it elsewhere and copy it over.
 
-`> mkdir ~/src
-> cd ~/src`
+`> mkdir ~/src`
+
+`> cd ~/src`
+
 `> git clone git@github.com:perkowitz/sequence.git`
+
 `> cd sequence`
+
 `> mvn package`
 
 The code will be built into a JAR file with all dependencies, in `target/sequence-1.0-shaded.jar`. You can run it using the `seq` command in the root directory of the repo. If you wish to install it somewhere else, copy the script and the JAR, but be sure to edit the script to point to the copied JAT. If you build the code elsewhere, copy the script and JAR to your Pi.
