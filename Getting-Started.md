@@ -1,4 +1,3 @@
-# Getting started
 
 For these instructions, I'll assume basic familiarity with Unix and the ability to find and install standard tools.
 
@@ -12,8 +11,8 @@ For these instructions, I'll assume basic familiarity with Unix and the ability 
 
 Clone the git repo into your src directory (or wherever you like), and then build the project. You can build the code directly on the Pi, or build it elsewhere and copy it over.
 
-`> mkdir ~/src`
-`> cd ~/src`
+`> mkdir ~/src
+> cd ~/src`
 `> git clone git@github.com:perkowitz/sequence.git`
 `> cd sequence`
 `> mvn package`
