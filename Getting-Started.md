@@ -21,11 +21,12 @@ Clone the git repo into your src directory (or wherever you like), and then buil
 
 `> mvn package`
 
-The code will be built into a JAR file with all dependencies, in `target/sequence-1.0-shaded.jar`. You can run it using the `seq` command in the root directory of the repo. If you wish to install it somewhere else, copy the script and the JAR, but be sure to edit the script to point to the copied JAT. If you build the code elsewhere, copy the script and JAR to your Pi.
+The code will be built into a JAR file with all dependencies, in `target/sequence-1.0-shaded.jar`. You can run it using the `seq` command in the root directory of the repo. If you wish to install it somewhere else, copy the script and the JAR, but be sure to edit the script to point to the copied JAR. If you build the code elsewhere, copy the script and JAR to your Pi.
 
 For example, copy the script and jar to your `~/bin` directory, and edit the script like this:
 
 `#!/bin/sh`
+
 `java -cp ~/bin/sequence-1.0-shaded.jar net.perkowitz.sequence.RunSequencer`
 
 ## Set up the Pi
