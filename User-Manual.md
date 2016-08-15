@@ -40,7 +40,14 @@ To select a pattern, simply tap it. If Sequence is playing, the pattern will beg
 
 The pattern currently selected for editing will be orange; if it is also currently playing, it will be bright orange. Chained patterns that aren't currently playing or selected will be red. The currently playing pattern, if it's not selected, will be bright green. All other patterns will be dim green.
 
+## Tracks
 
+Tracks occupy the 5th and 6th rows of the grid. Track editing has two modes, selected by the `track mute` and `track select` mode pads. In mute mode, tapping a track pad toggles its mute/unmute mode without selecting it for editing. In select mode, tapping a track pad selects it for editing and displays the track's steps on the step pads. 
 
+### Colors
+
+Muted tracks are black; unmuted tracks are dim red. When a note is played on a track, it will blink briefly, green if the track is unmuted, dim orange if it is muted. The selected track will be bright orange if it is unmuted, yellow if it is muted.
+
+## Steps
 
 
