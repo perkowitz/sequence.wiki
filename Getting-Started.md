@@ -21,13 +21,13 @@ Clone the git repo into your src directory (or wherever you like), and then buil
 
 `> mvn package`
 
-The code will be built into a JAR file with all dependencies, in `target/sequence-1.0-shaded.jar`. You can run it using the `seq` command in the root directory of the repo. If you wish to install it somewhere else, copy the script and the JAR, but be sure to edit the script to point to the copied JAR. If you build the code elsewhere, copy the script and JAR to your Pi.
+The code will be built into a jar file with all dependencies, in `target/sequence-1.0-shaded.jar`. You can run it using the `seq` command in the root directory of the repo. If you wish to install it somewhere else, copy the script, the jar, and the `sample.properties` file, but be sure to edit the script to point to the copied jar. If you build the code elsewhere, copy the script and jar to your Pi.
 
-For example, copy the script and jar to your `~/bin` directory, and edit the script like this:
+For example, copy the script, jar, and properties to your `~/bin` directory, and edit the script like this:
 
 `#!/bin/sh`
 
-`java -cp ~/bin/sequence-1.0-shaded.jar net.perkowitz.sequence.RunSequencer`
+`java -cp ~/bin/sequence-0.1-shaded.jar net.perkowitz.sequence.RunSequencer sample.properties`
 
 # Set up the Pi
 
@@ -43,7 +43,26 @@ To make a fully portable sequencer, you'll want to run the Pi with no monitor or
 
 # Define your properties
 
-Sequence looks for a properties file to define the names and ports of the MIDI devices it will use. 
+Sequence looks for a properties file to define the names and ports of the MIDI devices it will use. If you wish to override the default settings, you can provide a path to a properties file as an argument. See the `seq` script in the root of the repo. 
 
-_Need instructions on how to set up properties file if defaults don't work._
+To run Sequence, you'll probably need to edit the `sample.properties` file to provide the name of your MIDI interface. If Sequence can't find a matching device, it will print a list of the devices found. In the properties file, you can provide one or more strings (case insensitive) to match against the device name or description; all the provided strings must be found. Note that different machines may report device names and descriptions differently (and the names may be changed with midi settings), so this may take some trial and error.
 
+If the specified device isn't found, you'll see something like this:
+
+`Getting app settings from sample.properties..
+
+`Setting memory sizes..
+
+`Finding controller device..
+
+`Loading device info..
+
+`Found midi device: MIDISPORT 8x8/s 1
+
+`Found midi device: MIDISPORT 8x8/s 2
+
+`Unable to find controller input device matching name: Launchpad
+
+
+
+# Run Sequence
