@@ -26,6 +26,8 @@ Sequence has two main views: the drum view and the settings view. The view defin
 
 (Explain how we detect the beginning of a measure and how reset works)
 
+# Value buttons?
+
 # Drum view
 
 ## Buttons and mode pads
@@ -50,4 +52,7 @@ Muted tracks are black; unmuted tracks are dim red. When a note is played on a t
 
 ## Steps
 
+Steps occupy the 7th and 8th rows of the grid. Step editing has four modes, selected by the step mode pads: mute, velocity, jump, and play. In mute mode, tapping a step button toggles that step in the track and selects it for velocity editing. In velocity mode, tapping a step selects it for velocity editing without toggling the step's mute state. When a step is selected, the value buttons will display the velocity, and pressing a button will set a new value. Eight velocity values are available, ranging from 15 to 127 in increments of 16.
+
+In jump mode, the sequencer will play that step on its next clock tick, advancing normally from there. The sequence will reset to the first step at the next reset. In play mode, the corresponding sound will be played immediately (not quantized). 
 
