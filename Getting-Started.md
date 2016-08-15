@@ -49,20 +49,19 @@ To run Sequence, you'll probably need to edit the `sample.properties` file to pr
 
 If the specified device isn't found, you'll see something like this:
 
-`Getting app settings from sample.properties..
+`Getting app settings from sample.properties..`
 
-`Setting memory sizes..
+`Setting memory sizes..`
 
-`Finding controller device..
+`Finding controller device..`
 
-`Loading device info..
+`Loading device info..`
 
-`Found midi device: MIDISPORT 8x8/s 1
+`Found midi device: MIDISPORT 8x8/s 1`
 
-`Found midi device: MIDISPORT 8x8/s 2
+`Found midi device: MIDISPORT 8x8/s 2`
 
-`Unable to find controller input device matching name: Launchpad
+`Unable to find controller input device matching name: Launchpad`
 
+If the devices are found, the buttons and pads on the Launchpad will light up and you'll be ready to go!
 
-
-# Run Sequence
