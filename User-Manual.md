@@ -22,9 +22,15 @@ Sequence has two main views: the drum view and the settings view. The view defin
 
 (something about color)
 
-# Timing, measures, and reset
+# Triggers, reset, and clock sync
 
-(Explain how we detect the beginning of a measure and how reset works)
+In its internal logic, Sequence runs on a series of clock triggers. Each trigger advances to the next step, and Sequence then plays whatever notes are enabled for that step. A special reset trigger tells Sequence to return to the first step.
+
+Sequence can be run in three clock modes: internal, MIDI clock, and MIDI trigger. Each of these is translated into internal triggers in a different way. In internal clock mode, Sequence computes the clock interval based on the set tempo, and sends a trigger at every interval. Sequence counts triggers as it goes, and every 16 triggers it sends a reset. When used with jump mode (see the Steps section below), this ensures that the sequence will always snap back to its basic pattern on the next measure. Tempo can be set by tapping the tempo button and using the value buttons. The 8 value buttons correspond to tempos from 100 to 128 in 4-bpm increments; sorry, that's all we get right now.
+
+MIDI clock mode is broken, so we'll ignore it for the moment. 
+
+In MIDI trigger mode, Sequence interprets an incoming MIDI note as a trigger and advances to the next step each time it receives that note (currently fixed to note #36 on channel 16). A reset trigger is indicated with a different note (fixed to note #37 on channel 16); the reset should be sent in place of the regular note trigger. In trigger mode, of course, a trigger need not be sent on every 16th note, resets may be sent every 4th measure, every beat, or left out entirely, and Sequence can be made to swing by swinging the triggering sequence. With jump mode, decreasing or removing the resets can allow more free-flowing rhythms. Note that, though Sequence does not allow pattern lengths other than 16, resets can be used to effectively create other lengths.
 
 # Value buttons?
 
@@ -56,3 +62,18 @@ Steps occupy the 7th and 8th rows of the grid. Step editing has four modes, sele
 
 In jump mode, the sequencer will play that step on its next clock tick, advancing normally from there. The sequence will reset to the first step at the next reset. In play mode, the corresponding sound will be played immediately (not quantized). 
 
+# Settings view
+
+## Sessions
+
+Sessions occupy the 1st and 2nd row in settings view. Tap a session to switch to it at the end of the current measure. The current session is bright orange; all others are dim orange.
+
+## Load
+
+Loading is done with the 3rd row. Tap one of the 8 pads to load the corresponding file. If the file does not exist, a new, completely empty set of sessions, patterns, tracks, and steps will be created. The current file will be shown in bright green, others in dim green. The current file is considered to be the last file either loaded or saved. On startup, Sequence will always load the first file.
+
+## Save
+
+Saving is done with the 4th row. Tap one of the 8 pads to save the current state of memory to that file. The current file will be shown in bright red, the rest in dim red. 
+
+Files are named `sequencer-0.json` through `sequencer-8.json` in the file system. They may always be copied, renamed, and so on, allowing the user to create backups or share sequence data across multiple machines. On save, a backup file will be created, though a later save will replace the previous backup (i.e. Sequence does not save every single version, just the previous one).
