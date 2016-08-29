@@ -32,7 +32,9 @@ In MIDI clock mode, Sequence will start and stop with those MIDI signals and fol
 
 In MIDI trigger mode, Sequence interprets an incoming MIDI note as a trigger and advances to the next step each time it receives that note (currently fixed to note #36 on channel 16). A reset trigger is indicated with high velocity (greater than 110), while lower velocities are a regular trigger. In trigger mode, of course, a trigger need not be sent on every 16th note, resets may be sent every 4th measure, every beat, or left out entirely, and Sequence can be made to swing by swinging the triggering sequence. With jump mode, decreasing or removing the resets can allow more free-flowing rhythms. Note that, though Sequence does not allow pattern lengths other than 16, resets can be used to effectively create other lengths.
 
-# Value buttons?
+# Value buttons
+
+The 8 round buttons on the right side of the Launchpad are used for setting numeric values in various contexts. The 8 buttons represent 8 values in the relevant numeric range, with the lowest value at the bottom and highest value at the top. When a step is selected (by tapping it in either mute mode or velocity mode), the value buttons set the velocity of that step. In tempo mode, the buttons select a velocity value between 100 and 128 (that's it, sorry). When a fill pattern is selected, the value buttons select the pattern's probability of playing. 
 
 # Drum view
 
