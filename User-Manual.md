@@ -38,7 +38,7 @@ The 8 round buttons on the right side of the Launchpad are used for setting nume
 
 # Drum view
 
-
+![Drum View](images/seq-drum-view.png)
 
 ## Buttons and mode pads
 
