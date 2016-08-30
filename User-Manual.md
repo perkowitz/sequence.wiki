@@ -38,6 +38,8 @@ The 8 round buttons on the right side of the Launchpad are used for setting nume
 
 # Drum view
 
+Drum view is for editing patterns, fills, tracks, and steps.
+
 ![Drum View](images/seq-drum-view.png)
 
 ## Buttons and mode pads
@@ -67,6 +69,11 @@ Steps occupy the 7th and 8th rows of the grid. Step editing has four modes, sele
 In jump mode, the sequencer will play that step on its next clock tick, advancing normally from there. The sequence will reset to the first step at the next reset. In play mode, the corresponding sound will be played immediately (not quantized). 
 
 # Settings view
+
+Settings view is for loading sessions, saving and loading the memory to file, and making clock sync settings. 
+
+![Settings View](images/seq-settings-view.png)
+
 
 ## Sessions
 
