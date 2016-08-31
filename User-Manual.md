@@ -52,7 +52,7 @@ Drum view is for editing patterns, fills, tracks, and steps.
 
 ## Buttons and mode pads
 
-In drum view, the eight buttons along the top have the following functions: pattern edit, unused, tempo, play/stop, save, drum view, settings view, and exit. Pattern edit is described in the Patterns section below. To set the tempo, hold down the tempo button and select tempo using the value buttons. Play/stop starts and stops the sequencer when internal clock is enabled. Save will save the current state of the memory to the last selected file (as described in the Settings section below); it is useful for doing a quick save while editing. The drum and settings view buttons are for toggling between those two views. 
+In drum view, the eight buttons along the top have the following functions: pattern edit, unused, tempo, play/stop, save, drum view, settings view, and unused. Pattern edit is described in the Patterns section below. To set the tempo, hold down the tempo button and select tempo using the value buttons. Play/stop starts and stops the sequencer when internal clock is enabled. Save will save the current state of the memory to the last selected file (as described in the Settings section below); it is useful for doing a quick save while editing. The drum and settings view buttons are for toggling between those two views. 
 
 The fourth row in drum view is for the track and step mode buttons, which are described in the Track and Step sections below. Both the top buttons and these mode buttons are bright green when active and dim red otherwise.
 
@@ -102,7 +102,7 @@ Settings view is for loading sessions, saving and loading the memory to file, an
 
 ## Buttons
 
-In settings view, the eight buttons along the top have the following functions: unused, unused, unused, play/stop, unused, drum view, settings view, and exit. Play/stop starts and stops the sequencer when internal clock is enabled. The drum and settings view buttons are for toggling between those two views. 
+In settings view, the eight buttons along the top have the following functions: unused, unused, unused, play/stop, unused, drum view, settings view, and unused. Play/stop starts and stops the sequencer when internal clock is enabled. The drum and settings view buttons are for toggling between those two views. 
 
 ## Sessions
 
