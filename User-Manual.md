@@ -68,7 +68,7 @@ To select a base pattern, simply tap it. If Sequence is playing, the pattern wil
 
 Each fill pattern has a fill interval; when enabled, the pattern will play every time that many measures play. For example, if the pattern's interval is four, the fill pattern will play every fourth measure. Note that fills will replace chained base patterns; if a 4-pattern chain is selected and a fill with an interval of 4 is enabled, the fourth measure of the chain will always be replaced by the fill. The eight fill patterns currently have fixed intervals; from the left, their intervals are 2, 2, 4, 4, 8, 8, 16, 16. 
 
-If two fills with the same interval are enabled, Sequence will randomly choose between them when their interval comes up. If two fills with different intervals come up at the same time, the one with the longer interval will be chosen. For example, if we select a chain of four base patterns B1, B2, B3, and B4 and enable three fill patterns F1, F2, and F3 with intervals of 4, 8, and 16 respectively, the pattern play order will be: B1, B2, B3, F1, B1, B2, B3, F2, B1, B2, B3, F1, B1, B2, B3, F3. Note that B4 never gets played. 
+If two fills with the same interval are enabled, Sequence will randomly choose between them when their interval comes up. If two fills with different intervals come up at the same time, the one with the longer interval will be chosen. For example, if we select a chain of four base patterns B1, B2, B3, and B4 and enable three fill patterns F1, F2, and F3 with intervals of 4, 8, and 16 respectively, the pattern play order will be: B1, B2, B3, F1, B1, B2, B3, F2, B1, B2, B3, F1, B1, B2, B3, F3. Note that B4 never gets played. Sequence counts measures from when it was last started and uses those counts to determine when to play the fills; selecting new base patterns will not change when the fills will play.
 
 Fills can also have a play probability. When the probability is less than 1, the original base pattern will sometimes play instead. If F1 has a probability of 0.5 in the above example, F1 and B4 would be played in that slot about equally. 
 
@@ -81,6 +81,8 @@ The pattern currently selected for editing will be orange; if it is also current
 ## Tracks
 
 Tracks occupy the 5th and 6th rows of the grid. Track editing has two modes, selected by the `track mute` and `track select` mode pads. In mute mode, tapping a track pad toggles its mute/unmute mode without selecting it for editing. In select mode, tapping a track pad selects it for editing and displays the track's steps on the step pads. 
+
+Each track corresponds to a single note value sent on a certain MIDI channel. At present, the channel for all tracks is hard-coded to 10. The note numbers are arranged as a keyboard, with the white keys in row 6 and the black keys (and a few extras) in row 5. The note numbers for row 6 are: 36, 38, 40, 41, 43, 45, 47, and 48. The note numbers for row 5 are: 49, 37, 39, 51, 42, 44, 46, and 50. 
 
 ### Colors
 
@@ -98,6 +100,9 @@ Settings view is for loading sessions, saving and loading the memory to file, an
 
 ![Settings View](images/seq-settings-view.png)
 
+## Buttons
+
+In settings view, the eight buttons along the top have the following functions: unused, unused, unused, play/stop, unused, drum view, settings view, and exit. Play/stop starts and stops the sequencer when internal clock is enabled. The drum and settings view buttons are for toggling between those two views. 
 
 ## Sessions
 
@@ -112,3 +117,7 @@ Loading is done with the 3rd row. Tap one of the 8 pads to load the correspondin
 Saving is done with the 4th row. Tap one of the 8 pads to save the current state of memory to that file. The current file will be shown in bright red, the rest in dim red. 
 
 Files are named `sequencer-0.json` through `sequencer-8.json` in the file system. They may always be copied, renamed, and so on, allowing the user to create backups or share sequence data across multiple machines. On save, a backup file will be created, though a later save will replace the previous backup (i.e. Sequence does not save every single version, just the previous one).
+
+## Clock mode
+
+The rightmost three pads on the eighth row are used for enabling the various clock modes. The first is internal clock, the second MIDI clock, and the third MIDI trigger. Bright green indicates enabled, and dim red disabled. Multiple modes can be enabled, which may cause odd behavior. 
