@@ -22,21 +22,27 @@ The Launchpad consists of an 8x8 grid of pads along with rows of 8 buttons along
 
 Sequence has two main views: the drum view and the settings view. The view defines exactly what the buttons and pads do and what is displayed there. The drum view is for selecting and editing patterns, tracks, and steps. The settings view is for loading and saving files, selecting sessions, and changing global settings like tempo.
 
-(something about color)
+Sequence uses the Launchpad's limited color palette to convey status as much as possible. Generally speaking, bright green or orange indicate that something is selected or playing, while dim red and green tend to indicate something in a normal state or disabled. Mode buttons mostly toggle between dim red (off) and bright green (on/selected). Different sections default to different colors as a reminder of functionality; specific color states will be described in the below sections.
 
 # Triggers, reset, and clock sync
 
-In its internal logic, Sequence runs on a series of clock triggers. Each trigger advances to the next step, and Sequence then plays whatever notes are enabled for that step. A special reset trigger tells Sequence to return to the first step.
+In its internal logic, Sequence runs on a series of clock triggers. Each trigger advances to the next step, and Sequence then plays whatever notes are enabled for that step. A special reset trigger tells Sequence to return to the first step. Sequence can be run in three clock modes: internal, MIDI clock, and MIDI trigger. Each of these is translated into internal triggers in a different way. 
 
-Sequence can be run in three clock modes: internal, MIDI clock, and MIDI trigger. Each of these is translated into internal triggers in a different way. In internal clock mode, Sequence computes the clock interval based on the set tempo, and sends a trigger at every interval. Sequence counts triggers as it goes, and every 16 triggers it sends a reset. When used with jump mode (see the Steps section below), this ensures that the sequence will always snap back to its basic pattern on the next measure. Tempo can be set by tapping the tempo button and using the value buttons. The 8 value buttons correspond to tempos from 100 to 128 in 4-bpm increments; sorry, that's all we get right now.
+## Internal clock
 
-In MIDI clock mode, Sequence will start and stop with those MIDI signals and follow received MIDI tempo. Standard MIDI clocks are sent as 24 pulses per quarter note. Sequence is hard-coded to generate an internal clock trigger on every 6th clock tick, or one 16th note. This can't currently be changed. As with internal clock mode, Sequence counts triggers and sends a reset on every 16th trigger. When stopped and started, Sequence will start over at the beginning of the first pattern in the current pattern change; Sequence does not understand "continue".
+In internal clock mode, Sequence computes the clock interval based on the set tempo, and sends a trigger at every interval. Sequence counts triggers as it goes, and every 16 triggers it sends a reset. When used with jump mode (see the Steps section below), this ensures that the sequence will always snap back to its basic pattern on the next measure. Tempo can be set by tapping the tempo button and using the value buttons. The 8 value buttons correspond to tempos from 100 to 128 in 4-bpm increments; sorry, that's all we get right now.
+
+## MIDI clock
+
+In MIDI clock mode, Sequence will start and stop with those MIDI signals and follow received MIDI tempo. Standard MIDI clocks are sent as 24 pulses per quarter note. Sequence is hard-coded to generate an internal clock trigger on every 6th clock tick, or one 16th note. This can't currently be changed. As with internal clock mode, Sequence counts triggers and sends a reset on every 16th trigger. When stopped and started, Sequence will start over at the beginning of the first pattern in the current pattern chain; Sequence does not understand "continue".
+
+## MIDI trigger
 
 In MIDI trigger mode, Sequence interprets an incoming MIDI note as a trigger and advances to the next step each time it receives that note (currently fixed to note #36 on channel 16). A reset trigger is indicated with high velocity (greater than 110), while lower velocities are a regular trigger. In trigger mode, of course, a trigger need not be sent on every 16th note, resets may be sent every 4th measure, every beat, or left out entirely, and Sequence can be made to swing by swinging the triggering sequence. With jump mode, decreasing or removing the resets can allow more free-flowing rhythms. Note that, though Sequence does not allow pattern lengths other than 16, resets can be used to effectively create other lengths.
 
 # Value buttons
 
-The 8 round buttons on the right side of the Launchpad are used for setting numeric values in various contexts. The 8 buttons represent 8 values in the relevant numeric range, with the lowest value at the bottom and highest value at the top. When a step is selected (by tapping it in either mute mode or velocity mode), the value buttons set the velocity of that step. In tempo mode, the buttons select a velocity value between 100 and 128 (that's it, sorry). When a fill pattern is selected, the value buttons select the pattern's probability of playing. 
+The eight round buttons on the right side of the Launchpad are used for setting numeric values in various contexts. The eight buttons represent eight values in the relevant numeric range, with the lowest value at the bottom and highest value at the top. When a step is selected (by tapping it in either mute mode or velocity mode), the value buttons set the velocity of that step. In tempo mode, the buttons select a velocity value between 100 and 128 (that's it, sorry). When a fill pattern is selected, the value buttons select the pattern's probability of playing. 
 
 # Drum view
 
@@ -45,6 +51,8 @@ Drum view is for editing patterns, fills, tracks, and steps.
 ![Drum View](images/seq-drum-view.png)
 
 ## Buttons and mode pads
+
+In drum view, the eight buttons along the top have the following functions: pattern edit, unused, tempo, play/stop, save, drum view, settings view, and exit. Pattern edit is described in the Patterns section below. To set the tempo, hold down the tempo button and select tempo using the value buttons. Play/stop starts and stops the sequencer when internal clock is enabled. Save will save the current state of the memory to the last selected file (as described in the Settings section below); it is useful for doing a quick save while editing. The drum and settings view buttons are for toggling between those two views. 
 
 ## Patterns
 
