@@ -26,7 +26,7 @@ Sequence uses the Launchpad's limited color palette to convey status as much as 
 
 # Triggers, reset, and clock sync
 
-In its internal logic, Sequence runs on a series of clock triggers. Each trigger advances to the next step, and Sequence then plays whatever notes are enabled for that step. A special reset trigger tells Sequence to return to the first step. Sequence can be run in three clock modes: internal, MIDI clock, and MIDI trigger. Each of these is translated into internal triggers in a different way. 
+In its internal logic, Sequence runs on a series of clock triggers. Each trigger advances to the next step, and Sequence then plays whatever notes are enabled for that step. A special reset trigger tells Sequence to return to the first step. Sequence can be run in three clock modes: internal, MIDI clock, and MIDI trigger. Each of these is translated into internal triggers in a different way. The clock modes can be enabled/disabled in the settings view. All three can be enabled simultaneously, with potentially weird results.
 
 ## Internal clock
 
@@ -42,7 +42,7 @@ In MIDI trigger mode, Sequence interprets an incoming MIDI note as a trigger and
 
 # Value buttons
 
-The eight round buttons on the right side of the Launchpad are used for setting numeric values in various contexts. The eight buttons represent eight values in the relevant numeric range, with the lowest value at the bottom and highest value at the top. When a step is selected (by tapping it in either mute mode or velocity mode), the value buttons set the velocity of that step. In tempo mode, the buttons select a velocity value between 100 and 128 (that's it, sorry). When a fill pattern is selected, the value buttons select the pattern's probability of playing. 
+The eight round buttons on the right side of the Launchpad are used for setting numeric values in various contexts. The eight buttons represent eight values in the relevant numeric range, with the lowest value at the bottom and highest value at the top. When a step is selected (by tapping it in either mute mode or velocity mode), the value buttons set the velocity of that step. In tempo mode, the buttons select a velocity value between 100 and 128 (that's it, sorry). When a fill pattern is selected, the value buttons select the pattern's probability of playing. When editing velocity, the value buttons turn red; when editing tempo, they are green; and when editing fill probability, they are orange.
 
 # Drum view
 
@@ -54,15 +54,29 @@ Drum view is for editing patterns, fills, tracks, and steps.
 
 In drum view, the eight buttons along the top have the following functions: pattern edit, unused, tempo, play/stop, save, drum view, settings view, and exit. Pattern edit is described in the Patterns section below. To set the tempo, hold down the tempo button and select tempo using the value buttons. Play/stop starts and stops the sequencer when internal clock is enabled. Save will save the current state of the memory to the last selected file (as described in the Settings section below); it is useful for doing a quick save while editing. The drum and settings view buttons are for toggling between those two views. 
 
+The fourth row in drum view is for the track and step mode buttons, which are described in the Track and Step sections below. Both the top buttons and these mode buttons are bright green when active and dim red otherwise.
+
 ## Patterns
 
-Patterns occupy the first three rows of the grid in drum view. The top two rows are base patterns, and the third row are fills. As fills are not yet implemented, we'll say no more about them for now.
+Patterns occupy the first three rows of the grid in drum view. The top two rows are base patterns, and the third row are fills. 
 
-To select a pattern, simply tap it. If Sequence is playing, the pattern will begin when the current measure finishes. To select a chain of patterns, hold down the first and last pattern at the same time. In both cases, the new pattern won't be selected until you release the pads (unlike with most other functions). When multiple patterns are chained, they will cycle in order. Whatever pattern is currently playing will be selected for editing with the track and step pads. To fix editing to a single pattern, tap the pattern pad while holding down the `pattern edit` button. Whenever a new pattern or pattern chain is selected for playing, editing will default back to the playing pattern.
+### Base patterns
+
+To select a base pattern, simply tap it. If Sequence is playing, the pattern will begin when the current measure finishes. To select a chain of patterns, hold down the first and last pattern at the same time. In both cases, the new pattern won't be selected until you release the pads (unlike with most other functions). When multiple patterns are chained, they will cycle in order. Whatever pattern is currently playing will be selected for editing with the track and step pads. To fix editing to a single pattern, tap the pattern pad while holding down the `pattern edit` button. Whenever a new pattern or pattern chain is selected for playing, editing will default back to the playing pattern.
+
+### Fills
+
+Each fill pattern has a fill interval; when enabled, the pattern will play every time that many measures play. For example, if the pattern's interval is four, the fill pattern will play every fourth measure. Note that fills will replace chained base patterns; if a 4-pattern chain is selected and a fill with an interval of 4 is enabled, the fourth measure of the chain will always be replaced by the fill. The eight fill patterns currently have fixed intervals; from the left, their intervals are 2, 2, 4, 4, 8, 8, 16, 16. 
+
+If two fills with the same interval are enabled, Sequence will randomly choose between them when their interval comes up. If two fills with different intervals come up at the same time, the one with the longer interval will be chosen. For example, if we select a chain of four base patterns B1, B2, B3, and B4 and enable three fill patterns F1, F2, and F3 with intervals of 4, 8, and 16 respectively, the pattern play order will be: B1, B2, B3, F1, B1, B2, B3, F2, B1, B2, B3, F1, B1, B2, B3, F3. Note that B4 never gets played. 
+
+Fills can also have a play probability. When the probability is less than 1, the original base pattern will sometimes play instead. If F1 has a probability of 0.5 in the above example, F1 and B4 would be played in that slot about equally. 
+
+Fills can be enabled/disabled by tapping their pads. To edit a fill, hold down the pattern edit button and tap the fill pad. After selecting a fill for editing, the value keys will turn orange and can be used to set the fill probability. 
 
 ### Colors
 
-The pattern currently selected for editing will be orange; if it is also currently playing, it will be bright orange. Chained patterns that aren't currently playing or selected will be red. The currently playing pattern, if it's not selected, will be bright green. All other patterns will be dim green.
+The pattern currently selected for editing will be orange; if it is also currently playing, it will be bright orange. Chained patterns that aren't currently playing or selected will be red. The currently playing pattern, if it's not selected, will be bright green. All other patterns will be dim green. Colors for fills are similar, except that red indicates an enabled fill.
 
 ## Tracks
 
