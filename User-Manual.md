@@ -14,6 +14,8 @@ Sequence is organized as follows. For the numbers of sessions, patterns, etc. I 
 
 - Memory includes data like the currently selected session, pattern, and track and the mute/unmute state of the tracks.
 
+- This manual describes Sequence as implemented with a Novation Launchpad interface. The code should be adaptable to other devices (Launchpad Pro, Monome, etc).
+
 # Interface basics and Views
 
 The Launchpad consists of an 8x8 grid of pads along with rows of 8 buttons along the top and right side. The pads and buttons can be colored red, green, orange, and yellow in varying intensities. Generally speaking, the top buttons are for main settings and functions, the right buttons are for setting values (e.g. tempo and velocity) and the grid is broken up into sections for selecting and editing sessions, patterns, tracks, and steps.
