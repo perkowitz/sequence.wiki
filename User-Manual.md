@@ -1,10 +1,10 @@
 # Overview
 
-Sequence is organized as follows. For the numbers of sessions, patterns, etc. I provide the default formatted numbers in Sequence. These numbers can be changed, though the UI wouldn't support other values without code modifications.
+Sequence is organized as follows. For the numbers of sessions, patterns, etc. I provide the default formatted numbers in Sequence. These numbers can be changed, though the UI might not support other values without code modifications.
 
 - The entire memory can be saved to and loaded from files. Directly from the UI, 8 files can be saved and loaded, but files can be copied and renamed from the Unix command line. 
 
-- Memory contains 16 sessions.
+- A memory contains 16 sessions.
 
 - A session contains 16 patterns and 8 special patterns called fills. 
 
