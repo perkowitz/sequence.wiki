@@ -21,7 +21,9 @@ Clone the git repo into your src directory (or wherever you like), and then buil
 
 `> mvn package`
 
-The code will be built into a jar file with all dependencies, in `target/sequence-1.0-shaded.jar`. You can run it using the `seq` command in the root directory of the repo. If you wish to install it somewhere else, copy the script, the jar, and the `sample.properties` file, but be sure to edit the script to point to the copied jar. If you build the code elsewhere, copy the script and jar to your Pi.
+Before you can build the code, you'll need [LP4J](https://github.com/OlivierCroisier/LP4J), which is used to communicate with a Launchpad. Launchpad Pro is handled with custom classes (and Launchpad will probably be so updated eventually). Check out LP4J and run `mvn install`, and Sequence should be able to find it.
+
+Sequence will be built into a jar file with all dependencies, in `target/sequence-1.1-shaded.jar`. You can run it using the `seq` command in the root directory of the repo. If you wish to install it somewhere else, copy the script, the jar, and the `sample.properties` file, but be sure to edit the script to point to the copied jar. If you build the code elsewhere, copy the script and jar to your Pi.
 
 For example, copy the script, jar, and properties to your `~/bin` directory, and edit the script like this:
 
